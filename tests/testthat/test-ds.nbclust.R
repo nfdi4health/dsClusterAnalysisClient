@@ -9,6 +9,11 @@ test_that("ds.nbclust returns the indices for the number of clusters per study",
   expect_named(res, c("Server1", "Server2"))
   expect_equal(res$Server1$All.index, expected$All.index)
   expect_equal(res$Server1$Best.nc, expected$Best.nc)
+
+  # the cluster number of every individual does not leave the servers
+  expect_length(expected$Best.partition, nrow(Num1))
+  expect_named(res$Server1, c("All.index", "Best.nc"))
+  expect_named(res$Server2, c("All.index", "Best.nc"))
 })
 
 test_that("ds.nbclust takes a dissimilarity structure by its name", {

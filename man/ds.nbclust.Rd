@@ -39,7 +39,11 @@ ds.nbclust(
 \item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
-a list with the result of 'NbClust' per study: the values of the indices, their critical values and the best number of clusters per index
+a list with one element per study: the values of the indices (\code{All.index}), their critical values where
+the indices have them (\code{All.CriticalValues}) and the number of clusters each index proposes (\code{Best.nc}).
+Unlike \code{NbClust}, the function does not return the best partition (\code{Best.partition}): that is the cluster
+number of every individual, which never leaves the servers. To assign the individuals to clusters on the server-side,
+use \code{\link{ds.kmeans}}, or \code{\link{ds.hclust}} with \code{\link{ds.cutree}}.
 }
 \description{
 This function is similar to the R function 'NBClust' from the NBClust package

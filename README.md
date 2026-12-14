@@ -21,7 +21,7 @@ The dsClusterAnalysisClient package together with the dsClusterAnalysis package 
 | `ds.cutree` | cuts a tree into clusters | on the servers (`cutree.newobj`) |
 | `ds.kmeans` | k-means clustering | on the servers (`kmeans.newobj`) |
 | `ds.clusterPlot` | dendrogram of a tree, without labels | a plot per study |
-| `ds.nbclust` | indices for the number of clusters | returned per study |
+| `ds.nbclust` | indices for the number of clusters and the number each index proposes | returned per study |
 | `ds.varSelLcm` | model-based clustering of numeric and categorical variables, in one study or across studies with matched cluster numbers | on the servers (`ClusterFinal`), plus a summary per cluster |
 
 All functions except `ds.varSelLcm` with several studies work study by study: each study is clustered on its own.

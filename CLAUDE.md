@@ -62,8 +62,9 @@ Cross items out when done instead of deleting them.
 
 ### Open questions (maintainer's decision, found 2026-12-14)
 
-- **`ds.nbclust` returns `Best.partition`**, the cluster number of every
-  individual (see the server package's `CLAUDE.md`).
+- ~~**`ds.nbclust` returned `Best.partition`**~~, the cluster number of
+  every individual. Fixed in the server package 2026-12-14 (maintainer's
+  decision): `nbclustDS` no longer returns it.
 - **`ds.varSelLcm` has no `seed`** (the other functions have one): results
   differ between runs. Matching the studies' clusters clusters the
   summaries (2 x `num.clust` rows) up to 250 times until every cluster
