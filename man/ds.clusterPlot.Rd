@@ -2,7 +2,7 @@
 % Please edit documentation in R/ds.clusterPlot.R
 \name{ds.clusterPlot}
 \alias{ds.clusterPlot}
-\title{Draws a basic plot for clustering methods}
+\title{Draws the dendrogram of a hierarchical clustering}
 \usage{
 ds.clusterPlot(
   tree = NULL,
@@ -16,7 +16,7 @@ ds.clusterPlot(
 )
 }
 \arguments{
-\item{tree}{is a string character of the data set}
+\item{tree}{is a string character specifying the name of the hclust object}
 
 \item{k}{specifies the number of clusters in which the tree should be cut}
 
@@ -30,22 +30,18 @@ ds.clusterPlot(
 
 \item{color_labels_by_k}{is a logical value which colors the branches by group when k is not NULL}
 
-\item{datasources}{DSCOnnections}
+\item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
-the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
+a list with one plot (class 'ggplot') per study
 }
 \description{
-This function produces a plot for hclust clustering data
+This function is similar to the function 'fviz_dend' from the factoextra package
 }
 \details{
-The function calls the server-side function \code{kmeansDS} that computes the
-k-means clustering of a data set (type 'data.frame' or 'matrix'). 
-The function creates a new object on the server-side, which is of class 'kmeans'.
-The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
-
-The function computes the dendrogram without any labels to prevent any disclosures.
-The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
+The function calls the server-side function \code{clusterPlotDS}, which draws the dendrogram
+of an object of class 'hclust' (as created by \code{ds.hclust}) and returns the plot.
+The dendrogram is drawn without any labels to prevent disclosure.
 }
 \author{
 Florian Schwarz for the German Institute of Human Nutrition

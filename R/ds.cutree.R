@@ -8,7 +8,7 @@
 #' @param k specifies the number of clusters in which the tree should be cut
 #' @param h specifies the height of a tree at which the tree should be cut
 #' @param newobj is the name of the new object which is created with this function
-#' @param datasources a list of \code{\link{DSConnection-class}} objects obtained after login
+#' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @return the object specified by the \code{newobj} argument of \code{ds.cutree} or default name \code{cutree.newobj}
 #' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import DSI
@@ -36,7 +36,7 @@ ds.cutree <- function(tree = NULL, k = NULL, h = NULL, newobj = NULL, datasource
   }
   
   
-  defined <- dsBaseClient:::isDefined(datasources, tree)
+  defined <- internal_isDefined(datasources, tree)
   
   
   
@@ -46,7 +46,7 @@ ds.cutree <- function(tree = NULL, k = NULL, h = NULL, newobj = NULL, datasource
   
   
   # call the internal function that checks the input object is of the same class in all studies.
-  typ <- dsBaseClient:::checkClass(datasources, tree)
+  typ <- internal_checkClass(datasources, tree)
 
   
   # Check whether the input is either of type data frame or matrix

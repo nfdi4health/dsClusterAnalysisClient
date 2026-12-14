@@ -1,49 +1,67 @@
+# The tests run the client-side functions against DSLite servers that have the
+# server-side package dsClusterAnalysis, in this R session.
 
-#### Path important for testing and check
-FullData <- as.data.frame(read.csv("testsets/TestData_Clustering.csv", sep = ",", dec = "."))
-#FullData <- as.data.frame(read.csv("tests/testthat/testsets/TestData_Clustering.csv", sep = ",", dec = "."))
+server_available <- requireNamespace("DSLite", quietly = TRUE) &&
+  requireNamespace("dsBase", quietly = TRUE) &&
+  requireNamespace("dsClusterAnalysis", quietly = TRUE)
 
-#FullData <- TestData_Clustering
-#class(FullData)
+skip_without_server <- function(){
+  testthat::skip_if_not(server_available, "DSLite, dsBase or dsClusterAnalysis is not installed")
+}
 
-#### Re-adjust unit type
-FullData$Sex <- as.factor(FullData$Sex)
-FullData$Education <- as.factor(FullData$Education)
-FullData$Hypertension <- as.factor(FullData$Hypertension)
-FullData$Eyes <- as.factor(FullData$Eyes)
-FullData$Children <- as.integer(FullData$Children)
+# Two well separated groups with two numeric variables and one factor, for the
+# model-based clustering. `prob` is the share of level 1 in the two groups.
+make_cluster_data <- function(seed, n = 40, prob = c(0.3, 0.7)){
+  set.seed(seed)
+  data.frame(x = c(stats::rnorm(n, 10, 1), stats::rnorm(n, 30, 1)),
+             y = c(stats::rnorm(n, 5, 1), stats::rnorm(n, 50, 2)),
+             f = factor(c(stats::rbinom(n, 1, prob[1]), stats::rbinom(n, 1, prob[2]))))
+}
 
-#FullData <- subset(FullData, select = -c(1))
+if(server_available){
 
-#### From here on specific cases could be made
-Data1 <- FullData[c(1:500),]
-Data2 <- FullData[c(501:1000),]
-Data3 <- FullData[c(1001:1500),]
-Data4 <- FullData[c(1501:2000),]
+  #### The made-up test data of the package: its numeric columns, 100 rows per study
+  FullData <- utils::read.csv("testsets/TestData_Clustering.csv", sep = ",", dec = ".")
+  numeric_columns <- c("Weight", "Height", "Age", "Sport", "Lab_1", "Lab_2")
 
+  Num1 <- FullData[1:100, numeric_columns]
+  Num2 <- FullData[101:200, numeric_columns]
 
-#### Defining the server-side data
-dslite.server <<- DSLite::newDSLiteServer(tables=list(Data1=Data1,
-                                                      Data2=Data2,
-                                                      Data3=Data3,
-                                                      Data4=Data4))
+  #### Data with a factor, for the model-based clustering
+  Mix1 <- make_cluster_data(seed = 1)
+  Mix2 <- make_cluster_data(seed = 2)
 
+  #### Defining the server-side data and packages
+  # DSLite looks the server up by its name in the global environment
+  dslite.server <<- DSLite::newDSLiteServer(tables = list(Num1 = Num1, Num2 = Num2, Mix1 = Mix1, Mix2 = Mix2))
+  dslite.server$config(DSLite::defaultDSConfiguration(include = c("dsBase", "dsClusterAnalysis")))
 
+  login_dslite <- function(tables, symbol = "D"){
+    logindata <- data.frame(server = paste0("Server", seq_along(tables)),
+                            url = "dslite.server",
+                            user = "",
+                            password = "",
+                            table = tables,
+                            options = "",
+                            driver = "DSLiteDriver")
+    DSI::datashield.login(logindata, assign = TRUE, symbol = symbol)
+  }
 
-#### Defining the server-side packages
-dslite.server$config(DSLite::defaultDSConfiguration(include=c("dsBase", "dsClusterAnalysis")))
-dslite.server$profile()
+  #### Two studies with the numeric data, two with the mixed data, one with the mixed data
+  conns_num <- login_dslite(c("Num1", "Num2"))
+  conns_mix <- login_dslite(c("Mix1", "Mix2"))
+  conns_single <- login_dslite("Mix1")
 
-#### Building the 4 different DSLite Servers with the different datasets
-logindata.dslite.data <- data.frame(server = c("Server1", "Server2", "Server3", "Server4"),
-                                    url = c("dslite.server", "dslite.server", "dslite.server", "dslite.server"),
-                                    user = "",
-                                    password = "",
-                                    table = c("Data1", "Data2", "Data3", "Data4"),
-                                    options = "",
-                                    driver = c("DSLiteDriver", "DSLiteDriver", "DSLiteDriver", "DSLiteDriver"))
+  # the server-side object of a study
+  server_object <- function(conns, name){
+    DSLite::getDSLiteData(conns, name)
+  }
 
+  withr::defer({
+    DSI::datashield.logout(conns_num)
+    DSI::datashield.logout(conns_mix)
+    DSI::datashield.logout(conns_single)
+    rm("dslite.server", envir = globalenv())
+  }, testthat::teardown_env())
 
-#### Login to the 4 different DSLite Servers
-conns <<- DSI::datashield.login(logindata.dslite.data, assign=TRUE, symbol = "D")
-
+}

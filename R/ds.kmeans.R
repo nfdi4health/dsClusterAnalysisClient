@@ -12,7 +12,7 @@
 #' @param algorithm refers to the algorithm of calculating the kmeans and can be either 'Hartigan-Wong', 'Lloyd', 'Forgy' or 'MacQueen' 
 #' @param newobj is the name of the new object which is created with this function
 #' @param trace is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm
-#' @param datasources a list of \code{\link{DSConnection-class}} objects obtained after login
+#' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @param seed is an integer for setting the seed
 #' @return the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
 #' @author Florian Schwarz for the German Institute of Human Nutrition
@@ -41,7 +41,7 @@ ds.kmeans <- function(df.name = NULL, clusters = NULL, iter.max = 10L, nstart = 
   }
   
   
-  defined <- dsBaseClient:::isDefined(datasources, df.name)
+  defined <- internal_isDefined(datasources, df.name)
   
   
   if(is.null(clusters)){
@@ -50,7 +50,7 @@ ds.kmeans <- function(df.name = NULL, clusters = NULL, iter.max = 10L, nstart = 
   
 
   # call the internal function that checks the input object is of the same class in all studies.
-  typ <- dsBaseClient:::checkClass(datasources, df.name)
+  typ <- internal_checkClass(datasources, df.name)
   
   # Check whether the input is of type 'data.frame' or 'matrix'
   if(!('data.frame' %in% typ) && !('matrix' %in% typ)){

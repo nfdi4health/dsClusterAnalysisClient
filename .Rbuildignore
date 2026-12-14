@@ -3,3 +3,7 @@
 ^doc$
 ^Meta$
 ^\.github$
+^CLAUDE\.md$
+^codecov\.yml$
+^LICENSE$
+^cran-comments\.md$

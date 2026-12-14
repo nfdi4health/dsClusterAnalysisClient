@@ -1,9 +1,9 @@
 Package: dsClusterAnalysisClient
 Type: Package
-Maintainer: <Florian.Schwarz@dife.de>
-Author: <Florian.Schwarz@dife.de>
+Authors@R: 
+    person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"))
 Version: 1.0.1
-License: GPL-3 + file LICENSE
+License: GPL-3
 Title: DataSHIELD client side functions for the dsClusterAnalysisClient package
 Description: Client side functions to perform non-disclosive cluster analysis with DataSHIELD.
 Depends: 
@@ -13,20 +13,16 @@ Imports:
   methods,
   magrittr,
   dplyr(>= 1.1.1),
-  Matrix,
   VarSelLCM,
-  dsBaseClient(>= 6.3.0),
-RoxygenNote: 7.3.2
+  dsBaseClient(>= 6.3.0)
 Encoding: UTF-8
 Suggests: 
-    rmarkdown,
-    knitr,
     testthat (>= 3.0.0),
     DSLite,
-    DSOpal,
     dsBase(>= 6.3.0),
-    remotes,
+    NbClust,
+    withr,
     dsClusterAnalysis
-Remotes: cran/Matrix@1.6-5, datashield/dsBaseClient@6.3.0, datashield/dsBase@6.3.0, FlorianSchw/dsClusterAnalysis
+Remotes: nfdi4health/dsClusterAnalysis@dev
 Config/testthat/edition: 3
-VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2

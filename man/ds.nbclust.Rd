@@ -20,7 +20,7 @@ ds.nbclust(
 \arguments{
 \item{df.name}{is a string character of the data set and can be either a matrix or data frame}
 
-\item{diss}{is a dissimilarity structure which will be calculated according to the distance method}
+\item{diss}{is a string character specifying the name of a dissimilarity structure (type 'dist', as created by \code{ds.dist}); if it is given, \code{distance} must be NULL}
 
 \item{distance}{specifies the method for the distance matrix calculation and can be either 'euclidean', 'maximum', 'manhattan', 'canberra', 'binary' or 'minkowski'}
 
@@ -36,10 +36,14 @@ ds.nbclust(
 
 \item{seed}{is an integer for random start point}
 
-\item{datasources}{is a DSConnection object}
+\item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
-a summary suggesting the optimal number of clusters
+a list with one element per study: the values of the indices (\code{All.index}), their critical values where
+the indices have them (\code{All.CriticalValues}) and the number of clusters each index proposes (\code{Best.nc}).
+Unlike \code{NbClust}, the function does not return the best partition (\code{Best.partition}): that is the cluster
+number of every individual, which never leaves the servers. To assign the individuals to clusters on the server-side,
+use \code{\link{ds.kmeans}}, or \code{\link{ds.hclust}} with \code{\link{ds.cutree}}.
 }
 \description{
 This function is similar to the R function 'NBClust' from the NBClust package
