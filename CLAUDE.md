@@ -39,14 +39,38 @@ it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 Cross items out when done instead of deleting them.
 
-### 1. R CMD check green on `dev`
+### 1. ~~R CMD check green on `dev`~~ (done 2026-12-14)
 
-- `DESCRIPTION`: `Authors@R` with names and roles instead of the
-  e-mail-only `Author` / `Maintainer`.
-- `DESCRIPTION`: remove the `Remotes` pins; the server package is now
-  `nfdi4health/dsClusterAnalysis`, not `FlorianSchw/...`.
-- `R/ds.varSelLcm.R` builds `initialRun$<server name>` with
-  `eval(parse())` on the client: use `initialRun[[name]]`.
+- ~~`DESCRIPTION`: `Authors@R`~~ (the maintainer as `aut`, `cre`).
+- ~~`DESCRIPTION`: the `Remotes` pins removed~~; `Matrix` (unused) and
+  `VignetteBuilder` (no vignette in the repository) too. The server
+  package comes from `nfdi4health/dsClusterAnalysis@dev` (`Remotes`),
+  because its `main` still has the pins that don't install: **switch to
+  the release once 2.0.0 is out** (see 2.).
+- ~~`R/ds.varSelLcm.R`: `eval(parse())`~~ replaced by
+  `initialRun[[name]]`; its documentation written; `ds.dim()` now gets
+  the `datasources`; a clear error when clusters can't be matched.
+- ~~`dsBaseClient:::isDefined` / `:::checkClass`~~ replaced by the
+  package's own `internal_isDefined()` and `internal_checkClass()`
+  (dsBaseClient's are not exported and change with 7.0). Helpers that
+  aren't exported are named `internal_...()`, one function per file
+  (`checkColumnsDF1()` / `checkColumnsDF2()` predate that).
+- Tests run against DSLite with the server package
+  (`tests/testthat/setup.R`): two studies with the numeric columns of
+  `testsets/TestData_Clustering.csv` (made-up data), two with generated
+  mixed data for `ds.varSelLcm`.
+
+### Open questions (maintainer's decision, found 2026-12-14)
+
+- **`ds.nbclust` returns `Best.partition`**, the cluster number of every
+  individual (see the server package's `CLAUDE.md`).
+- **`ds.varSelLcm` has no `seed`** (the other functions have one): results
+  differ between runs. Matching the studies' clusters clusters the
+  summaries (2 x `num.clust` rows) up to 250 times until every cluster
+  appears once per study; it stops with an error otherwise.
+- **`checkColumnsDF1()` / `checkColumnsDF2()`** only stop when *no* column
+  is numeric; a data set with one text column passes and fails on the
+  server.
 
 ### 2. Release 2.0.0
 
@@ -57,7 +81,9 @@ Cross items out when done instead of deleting them.
   (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), with the function
   names kept, and set `dry-run: false` in
   `release-publish.yml`. Ask the maintainer before it (breaking).
-- The server package is released before the client package.
+- The server package is released before the client package; then
+  `Remotes` in `DESCRIPTION` goes from `nfdi4health/dsClusterAnalysis@dev`
+  to the released package (`nfdi4health/dsCluster`).
 - Afterwards the repository is renamed to `dsClusterClient` (maintainer), and
   the README (badges, install lines) and the `server:` / owner references
   follow. The entry in the DataSHIELD package catalogue is the

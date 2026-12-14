@@ -3,7 +3,7 @@
 #' @description This function is similar to the R function 'NBClust' from the NBClust package
 #' @details The function uses partitioning methods to find optimal numbers of clusters for a given dataset.
 #' @param df.name is a string character of the data set and can be either a matrix or data frame
-#' @param diss is a dissimilarity structure which will be calculated according to the distance method
+#' @param diss is a string character specifying the name of a dissimilarity structure (type 'dist', as created by \code{ds.dist}); if it is given, \code{distance} must be NULL
 #' @param distance specifies the method for the distance matrix calculation and can be either 'euclidean', 'maximum', 'manhattan', 'canberra', 'binary' or 'minkowski'
 #' @param min.nc specifies the minimum number of clusters
 #' @param max.nc specifies the maximum number of clusters
@@ -11,8 +11,8 @@
 #' @param index describes the clustering index and can be either "kl", "ch", "hartigan", "ccc", "scott", "marriot", "trcovw", "tracew", "friedman", "rubin", "cindex", "db", "silhouette", "duda", "pseudot2", "beale", "ratkowsky", "ball", "ptbiserial", "gap", "frey", "mcclain", "gamma", "gplus", "tau", "dunn", "hubert", "sdindex", "dindex", "sdbw", "all" or "alllong"         
 #' @param alphaBeale value for "beale" clustering index
 #' @param seed is an integer for random start point
-#' @param datasources is a DSConnection object
-#' @return a summary suggesting the optimal number of clusters
+#' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
+#' @return a list with the result of 'NbClust' per study: the values of the indices, their critical values and the best number of clusters per index
 #' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #' 
@@ -39,7 +39,7 @@ ds.nbclust <- function(df.name = NULL, diss = NULL, distance = "euclidean", min.
   }
   
   
-  defined <- dsBaseClient:::isDefined(datasources, df.name)
+  defined <- internal_isDefined(datasources, df.name)
   
   
   
@@ -59,7 +59,7 @@ ds.nbclust <- function(df.name = NULL, diss = NULL, distance = "euclidean", min.
   
   
   # call the internal function that checks the input object is of the same class in all studies.
-  typ <- dsBaseClient:::checkClass(datasources, df.name)
+  typ <- internal_checkClass(datasources, df.name)
   
   
   # Check whether the input is either of type data frame or matrix

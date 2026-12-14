@@ -20,7 +20,7 @@ ds.nbclust(
 \arguments{
 \item{df.name}{is a string character of the data set and can be either a matrix or data frame}
 
-\item{diss}{is a dissimilarity structure which will be calculated according to the distance method}
+\item{diss}{is a string character specifying the name of a dissimilarity structure (type 'dist', as created by \code{ds.dist}); if it is given, \code{distance} must be NULL}
 
 \item{distance}{specifies the method for the distance matrix calculation and can be either 'euclidean', 'maximum', 'manhattan', 'canberra', 'binary' or 'minkowski'}
 
@@ -36,10 +36,10 @@ ds.nbclust(
 
 \item{seed}{is an integer for random start point}
 
-\item{datasources}{is a DSConnection object}
+\item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
-a summary suggesting the optimal number of clusters
+a list with the result of 'NbClust' per study: the values of the indices, their critical values and the best number of clusters per index
 }
 \description{
 This function is similar to the R function 'NBClust' from the NBClust package
