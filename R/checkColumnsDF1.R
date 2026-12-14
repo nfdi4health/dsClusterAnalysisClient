@@ -3,7 +3,7 @@
 #' @description This function checks a data frame and its columns which should be the same and of typ 'numerical' or 'integer'
 #' @details The function looks for differences in data frames components.
 #' @param df.name is the name of the data frame
-#' @param datasources a list of \code{\link{DSConnection-class}} objects obtained after login
+#' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @return this function conducts checks only
 #' @author Florian Schwarz for the German Institute of Human Nutrition
 #' 

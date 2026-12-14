@@ -9,7 +9,7 @@ checkColumnsDF2(df.name, datasources)
 \arguments{
 \item{df.name}{is the name of the data frame}
 
-\item{datasources}{a list of \code{\link{DSConnection-class}} objects obtained after login}
+\item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
 this function conducts checks only

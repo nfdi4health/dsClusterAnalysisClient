@@ -2,7 +2,7 @@
 % Please edit documentation in R/ds.varSelLcm.R
 \name{ds.varSelLcm}
 \alias{ds.varSelLcm}
-\title{Conducts clustering using the VarSelLCM R function}
+\title{Model-based clustering of mixed data with variable selection}
 \usage{
 ds.varSelLcm(
   df = NULL,
@@ -22,45 +22,73 @@ ds.varSelLcm(
 )
 }
 \arguments{
-\item{df}{is a string character of the data set}
+\item{df}{a character string, the name of the data frame on the servers}
 
-\item{num.clust}{specifies the number of clusters for the computation}
+\item{num.clust}{the number of clusters}
 
-\item{vbleSelec}{specifies the max. number of iterations allowed}
+\item{vbleSelec}{logical, whether variables are selected (\code{TRUE}, the default) or all variables
+are taken as discriminative}
 
-\item{crit.varsel}{relates to the number of random sets if clusters is a number and not a set of initial cluster centers}
+\item{crit.varsel}{the information criterion used for model selection: "AIC", "BIC" (default) or
+"MICL" with variable selection, "AIC", "BIC" or "ICL" without}
 
-\item{initModel}{refers to the algorithm of calculating the kmeans and can be either 'Hartigan-Wong', 'Lloyd', 'Forgy' or 'MacQueen'}
+\item{initModel}{the number of initialisations of the algorithm maximising the MICL criterion
+(only used with \code{crit.varsel = "MICL"}); default is 50}
 
-\item{nbcores}{is the name of the new object which is created with this function}
+\item{nbcores}{the number of cores the servers use; default is 1}
 
-\item{nbSmall}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{nbSmall}{the number of small EM algorithms run for the maximum likelihood inference; default is 250}
 
-\item{iterSmall}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{iterSmall}{the number of iterations of each small EM algorithm; default is 20}
 
-\item{nbKeep}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{nbKeep}{the number of chains kept for the final EM algorithm; default is 50}
 
-\item{iterKeep}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{iterKeep}{the maximum number of iterations of each EM algorithm; default is 1000}
 
-\item{tolKeep}{represents the number at which point two successive models are defined to be converged; default is 1e-7}
+\item{tolKeep}{the gap between two successive iterations of the EM algorithm at which it stops; default is 1e-7}
 
-\item{num.iterations}{the number of iterations for finding SLMA clusters in each respective datasource}
+\item{num.iterations}{with several studies, how often each study adds data simulated from the
+other studies' summaries (step 2); must be more than 1, default is 5}
 
-\item{newobj}{is a logical or integer specifying whether tracing information on the progress of the algorithm is procuded for the Hartigan-Wong algorithm}
+\item{newobj}{the name of the object the clusters are assigned to on the servers; default is \code{ClusterFinal}}
 
-\item{datasources}{a list of \code{\link{DSConnection-class}} objects obtained after login}
+\item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
-the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
+With one study, a message that the clusters were assigned. With several studies, a list
+of five elements: (1) the summary per cluster and study with the column \code{Matching}, the
+cluster of the first study each cluster was matched to, (2) the discriminative power of the
+variables per study, (3) the variables found irrelevant for the clustering per study, (4) the
+model fit per study (log-likelihood, AIC, BIC, ICL) and (5) the model of the last matching.
+In both cases the clusters themselves stay on the servers, in the object \code{newobj}.
 }
 \description{
-This function is similar to the native R function 'kmeans' from stats
+Clusters the observations of a data frame with numeric and categorical variables,
+in one study or across several studies. The clustering itself is done by the function
+\code{VarSelCluster} of the VarSelLCM package on the servers.
 }
 \details{
-The function calls the server-side function \code{kmeansDS} that computes the
-k-means clustering of a data set (type 'data.frame' or 'matrix'). 
-The function creates a new object on the server-side, which is of class 'kmeans'.
-The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
+With one study, the server-side function \code{varSelLcmSingleDS1} clusters the data
+and assigns the cluster of each observation to \code{newobj}.
+
+With several studies, the function works in four steps:
+\enumerate{
+  \item Each study clusters its own data and returns a summary per cluster: mean and standard
+  deviation of the numeric variables, counts of the levels of the categorical variables and
+  the number of observations (\code{varSelLcmDS1}).
+  \item Each study clusters its own data again, together with data simulated from the other
+  studies' summaries, \code{num.iterations} times (\code{varSelLcmDS2}), and returns the
+  summary and the fit of the resulting model (\code{varSelLcmDS3}).
+  \item The client matches the clusters of every further study to those of the first study,
+  by clustering the summaries.
+  \item Each study renumbers its clusters accordingly and assigns them to \code{newobj}
+  (\code{varSelLcmDS4}).
+}
+The servers stop when a cluster would have a level of a categorical variable with fewer
+observations than the server's disclosure threshold allows.
+
+The data frame needs at least one numeric variable and one factor, the same columns in every
+study, and factors whose levels are numbers (e.g. 0 and 1).
 }
 \author{
 Florian Schwarz for the German Institute of Human Nutrition

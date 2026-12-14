@@ -1,21 +1,18 @@
 #'
-#' @title Draws a basic plot for clustering methods
-#' @description This function produces a plot for hclust clustering data
-#' @details The function calls the server-side function \code{kmeansDS} that computes the
-#' k-means clustering of a data set (type 'data.frame' or 'matrix'). 
-#' The function creates a new object on the server-side, which is of class 'kmeans'.
-#' The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
-#' @details The function computes the dendrogram without any labels to prevent any disclosures.
-#' The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{kmeans.newobj} by default.
-#' @param tree is a string character of the data set
+#' @title Draws the dendrogram of a hierarchical clustering
+#' @description This function is similar to the function 'fviz_dend' from the factoextra package
+#' @details The function calls the server-side function \code{clusterPlotDS}, which draws the dendrogram
+#' of an object of class 'hclust' (as created by \code{ds.hclust}) and returns the plot.
+#' The dendrogram is drawn without any labels to prevent disclosure.
+#' @param tree is a string character specifying the name of the hclust object
 #' @param k specifies the number of clusters in which the tree should be cut 
 #' @param h specifies the height of a tree at which the tree should be cut
 #' @param k_colors is a vector containing colors to be used for groups
 #' @param palette a vector containing colors to be used for groups
 #' @param show_labels will always be set to false on the server-side for disclosure reasons 
 #' @param color_labels_by_k is a logical value which colors the branches by group when k is not NULL
-#' @param datasources DSCOnnections 
-#' @return the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
+#' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
+#' @return a list with one plot (class 'ggplot') per study
 #' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import DSI
 #' @import dsBaseClient
@@ -42,7 +39,7 @@ ds.clusterPlot <- function(tree=NULL, k = NULL, h = NULL, k_colors = NULL, palet
   }
   
   
-  defined <- dsBaseClient:::isDefined(datasources, tree)
+  defined <- internal_isDefined(datasources, tree)
   
   
   
@@ -52,7 +49,7 @@ ds.clusterPlot <- function(tree=NULL, k = NULL, h = NULL, k_colors = NULL, palet
   
   
   # call the internal function that checks the input object is of the same class in all studies.
-  typ <- dsBaseClient:::checkClass(datasources, tree)
+  typ <- internal_checkClass(datasources, tree)
   
   # Check whether the input is either of type data frame or matrix
   if(!('hclust' %in% typ)){

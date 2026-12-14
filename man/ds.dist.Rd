@@ -18,7 +18,7 @@ ds.dist(
 
 \item{newobj}{is the name of the new object which is created with this function}
 
-\item{datasources}{a list of \code{\link{DSConnection-class}} objects obtained after login}
+\item{datasources}{a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login}
 }
 \value{
 the object specified by the \code{newobj} argument of \code{ds.dist} or default name \code{dist.newobj}
