@@ -3,7 +3,7 @@ Client-side package for cluster analysis in DataSHIELD
 
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/FlorianSchw/dsClusterAnalysisClient/actions/workflows/github-actions.yml/badge.svg)](https://github.com/FlorianSchw/dsClusterAnalysisClient/actions/workflows/github-actions.yml)
+[![R-CMD-check](https://github.com/nfdi4health/dsClusterAnalysisClient/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsClusterAnalysisClient/actions/workflows/r-cmd-check.yml)
 [![codecov](https://codecov.io/gh/FlorianSchw/dsClusterAnalysisClient/graph/badge.svg?token=RJSPK87RWT)](https://codecov.io/gh/FlorianSchw/dsClusterAnalysisClient)
 <!-- badges: end -->
 
