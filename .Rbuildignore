@@ -3,3 +3,5 @@
 ^doc$
 ^Meta$
 ^\.github$
+^CLAUDE\.md$
+^codecov\.yml$
