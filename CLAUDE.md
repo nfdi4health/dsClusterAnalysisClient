@@ -3,11 +3,11 @@
 ## What this repo is
 
 A DataSHIELD client-side package: functions for cluster analysis. Its counterpart is
-the server-side package `dsCluster` (repository `nfdi4health/dsClusterAnalysis`). Moved to `nfdi4health` on 2026-12-14.
+the server-side package `dsCluster` (`nfdi4health/dsCluster`). Moved to `nfdi4health` on 2026-12-14.
 
 **Renamed (2026-12-15):** the package is `dsClusterClient` since release 2.0.0, a
 breaking release (until then `dsClusterAnalysisClient`). The GitHub repository
-keeps its former name until the maintainer renames it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
+was renamed the same day (formerly `nfdi4health/dsClusterAnalysisClient`); GitHub redirects the former addresses. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 ## How to work here
 
@@ -37,17 +37,16 @@ keeps its former name until the maintainer renames it. The function names stay a
   CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
   maintained** (maintainer, 2026-12-15): no fixes or releases for them.
 - **The server package for the tests** (`Suggests: dsCluster`) comes from
-  `Remotes: dsCluster=github::nfdi4health/dsClusterAnalysis`: the default branch `main` of the
+  `Remotes: nfdi4health/dsCluster`: the default branch `main` of the
   server's repository, which only holds releases (until 2.0.0 it was
   `@dev`, because what the client needed existed only there; maintainer,
   2026-12-15: the reference to `dev` goes with 2.0.0). So a change that
   needs a new server function can only pass the checks here once the
-  server package is released. The `<package>=` in front is needed while
-  the repository's name differs from the package's (the installer takes
-  the repository's name for the package's otherwise and doesn't find
-  `dsCluster`); `github::` keeps the line readable for the `remotes` package
-  too. Change it to `nfdi4health/dsCluster` once the repository is renamed,
-  and drop it once the server package is on CRAN.
+  server package is released. The installer takes the repository's name
+  for the package's: should the two ever differ again, the line needs the
+  package in front (`dsCluster=github::<owner>/<repository>`, as between the
+  release and the renaming of the repositories). Drop the line once the
+  server package is on CRAN.
 
 ## To do
 
@@ -87,7 +86,7 @@ Cross items out when done instead of deleting them.
   is numeric; a data set with one text column passes and fails on the
   server.
 
-### 2. Release 2.0.0
+### 2. ~~Release 2.0.0~~ (released 2026-12-15)
 
 - **Tag first:** the existing tags carry a `v` (`v1.0.0`), the shared
   release setup uses tags without it. Without a tag `1.0.1` on `main`,
@@ -108,9 +107,9 @@ Cross items out when done instead of deleting them.
   tested: the installer accepts the `Remotes` line even when the
   repository holds a package of another name. Outside CI (CRAN, a
   computer without the server package) they are still skipped.
-- Afterwards the repository is renamed to `dsClusterClient` (maintainer), and
-  the README (badges, install lines) and the `server:` / owner references
-  follow. The entry in the DataSHIELD package catalogue is the
+- ~~Afterwards the repository is renamed to `dsClusterClient`~~ (maintainer, 2026-12-15), and
+  the README (badges, install lines), the `Remotes` line and the `server:`
+  reference in `issue-triage.yml` follow. The entry in the DataSHIELD package catalogue is the
   maintainer's.
 
 ### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
