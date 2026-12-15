@@ -31,6 +31,3 @@ The function calls the server-side function \code{distDS} that computes the
 distance matrix of a data set (type data.frame or matrix) and assigns the new object to the server-side, which will be of class 'dist'.
 The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{dist.newobj} by default.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

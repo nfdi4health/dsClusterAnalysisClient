@@ -48,7 +48,6 @@
 #' variables per study, (3) the variables found irrelevant for the clustering per study, (4) the
 #' model fit per study (log-likelihood, AIC, BIC, ICL) and (5) the model of the last matching.
 #' In both cases the clusters themselves stay on the servers, in the object \code{newobj}.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import DSI
 #' @import dsBaseClient
 #' @import methods

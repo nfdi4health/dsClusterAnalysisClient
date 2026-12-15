@@ -5,7 +5,6 @@
 #' @param df.name is the name of the data frame
 #' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @return this function conducts checks only
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' 
 
 

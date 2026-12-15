@@ -13,7 +13,6 @@
 #' @param color_labels_by_k is a logical value which colors the branches by group when k is not NULL
 #' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @return a list with one plot (class 'ggplot') per study
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import DSI
 #' @import dsBaseClient
 #' @import methods

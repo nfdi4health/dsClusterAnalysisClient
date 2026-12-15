@@ -17,7 +17,6 @@
 #' Unlike \code{NbClust}, the function does not return the best partition (\code{Best.partition}): that is the cluster
 #' number of every individual, which never leaves the servers. To assign the individuals to clusters on the server-side,
 #' use \code{\link{ds.kmeans}}, or \code{\link{ds.hclust}} with \code{\link{ds.cutree}}.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #' 
 
