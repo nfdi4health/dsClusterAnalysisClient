@@ -7,7 +7,6 @@
 #' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @param obj a character string, the name of the server-side object
 #' @return a character vector, the class of the object
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @noRd
 #'
 

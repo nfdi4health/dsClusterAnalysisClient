@@ -8,7 +8,6 @@
 #' @param obj a character string, the name of the server-side object, or of a column in
 #' the form 'D$column'
 #' @return a list with one logical per server, invisibly
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @noRd
 #'
 

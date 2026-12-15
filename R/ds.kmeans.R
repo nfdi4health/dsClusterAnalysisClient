@@ -15,7 +15,6 @@
 #' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @param seed is an integer for setting the seed
 #' @return the object specified by the \code{newobj} argument of \code{ds.kmeans} or default name \code{kmeans.newobj}
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import DSI
 #' @import dsBaseClient
 #' @import methods

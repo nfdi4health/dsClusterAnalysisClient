@@ -28,6 +28,3 @@ hierarchical clustering of a dissimilarity structure (type 'dist'). The dissimil
 The function creates a new object on the server-side, which is of class 'hclust'.
 The new object is named by the user using the \code{newobj} argument, otherwise it is named \code{hclust.newobj} by default.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}
