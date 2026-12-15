@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(dsClusterAnalysisClient)
+library(dsClusterClient)
 
-test_check("dsClusterAnalysisClient")
+test_check("dsClusterClient")
