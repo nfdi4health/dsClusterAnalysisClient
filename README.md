@@ -11,8 +11,8 @@ Client-side package for cluster analysis in DataSHIELD.
 
 ## About DataSHIELD
 
-DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://www.datashield.org. The most comprehensive packages - dsBaseClient and dsBase - can be found at https://github.com/datashield/dsBaseClient and https://github.com/datashield/dsBase, respectively.
-The dsClusterClient package together with the dsCluster package (https://github.com/nfdi4health/dsCluster) provides additional functionality for DataSHIELD.
+DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://datashield.org.
+This is the client-side part of the package. The corresponding server-side package is [dsCluster](https://github.com/nfdi4health/dsCluster).
 
 ## What the package offers
 
