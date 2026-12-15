@@ -37,14 +37,17 @@ keeps its former name until the maintainer renames it. The function names stay a
   CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
   maintained** (maintainer, 2026-12-15): no fixes or releases for them.
 - **The server package for the tests** (`Suggests: dsCluster`) comes from
-  `Remotes: nfdi4health/dsClusterAnalysis`: the default branch `main` of the
+  `Remotes: dsCluster=github::nfdi4health/dsClusterAnalysis`: the default branch `main` of the
   server's repository, which only holds releases (until 2.0.0 it was
   `@dev`, because what the client needed existed only there; maintainer,
   2026-12-15: the reference to `dev` goes with 2.0.0). So a change that
   needs a new server function can only pass the checks here once the
-  server package is released. The line names the repository: change it to
-  `nfdi4health/dsCluster` once the repository is renamed, and drop it once
-  the server package is on CRAN.
+  server package is released. The `<package>=` in front is needed while
+  the repository's name differs from the package's (the installer takes
+  the repository's name for the package's otherwise and doesn't find
+  `dsCluster`); `github::` keeps the line readable for the `remotes` package
+  too. Change it to `nfdi4health/dsCluster` once the repository is renamed,
+  and drop it once the server package is on CRAN.
 
 ## To do
 

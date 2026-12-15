@@ -23,6 +23,6 @@ Suggests:
     NbClust,
     withr,
     dsCluster
-Remotes: nfdi4health/dsClusterAnalysis
+Remotes: dsCluster=github::nfdi4health/dsClusterAnalysis
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2
