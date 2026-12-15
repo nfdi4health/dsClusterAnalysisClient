@@ -1,10 +1,10 @@
-Package: dsClusterAnalysisClient
+Package: dsClusterClient
 Type: Package
 Authors@R: 
     person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"))
 Version: 1.0.1
 License: GPL-3
-Title: DataSHIELD client side functions for the dsClusterAnalysisClient package
+Title: DataSHIELD client side functions for cluster analysis
 Description: Client side functions to perform non-disclosive cluster analysis with DataSHIELD.
 Depends: 
   R(>= 4.1.0)
@@ -22,7 +22,7 @@ Suggests:
     dsBase(>= 6.3.0),
     NbClust,
     withr,
-    dsClusterAnalysis
-Remotes: nfdi4health/dsClusterAnalysis@dev
+    dsCluster
+Remotes: dsCluster=github::nfdi4health/dsClusterAnalysis
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2
