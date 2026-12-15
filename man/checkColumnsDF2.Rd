@@ -20,6 +20,3 @@ This function checks a data frame and its columns which should be the same and o
 \details{
 The function looks for differences in data frames components.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

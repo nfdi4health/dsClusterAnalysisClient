@@ -90,6 +90,3 @@ observations than the server's disclosure threshold allows.
 The data frame needs at least one numeric variable and one factor, the same columns in every
 study, and factors whose levels are numbers (e.g. 0 and 1).
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

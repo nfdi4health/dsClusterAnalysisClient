@@ -9,7 +9,6 @@
 #' @param newobj is the name of the new object which is created with this function
 #' @param datasources a list of \code{\link[DSI]{DSConnection-class}} objects obtained after login
 #' @return the object specified by the \code{newobj} argument of \code{ds.dist} or default name \code{dist.newobj}
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import DSI
 #' @import dsBaseClient
 #' @import methods

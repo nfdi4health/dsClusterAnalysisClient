@@ -43,6 +43,3 @@ The function calls the server-side function \code{clusterPlotDS}, which draws th
 of an object of class 'hclust' (as created by \code{ds.hclust}) and returns the plot.
 The dendrogram is drawn without any labels to prevent disclosure.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}
