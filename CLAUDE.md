@@ -1,13 +1,13 @@
-# Project: dsClusterAnalysisClient (to become dsClusterClient)
+# Project: dsClusterClient (until 2.0.0: dsClusterAnalysisClient)
 
 ## What this repo is
 
 A DataSHIELD client-side package: functions for cluster analysis. Its counterpart is
-`nfdi4health/dsClusterAnalysis`. Moved to `nfdi4health` on 2026-12-14.
+the server-side package `dsCluster` (repository `nfdi4health/dsClusterAnalysis`). Moved to `nfdi4health` on 2026-12-14.
 
-**Rename (decided 2026-12):** the package becomes `dsClusterClient` with
-release 2.0.0, a breaking release; the GitHub repository is renamed after
-it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
+**Renamed (2026-12-15):** the package is `dsClusterClient` since release 2.0.0, a
+breaking release (until then `dsClusterAnalysisClient`). The GitHub repository
+keeps its former name until the maintainer renames it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
 
 ## How to work here
 
@@ -32,8 +32,19 @@ it. The function names stay as they are (`ds.kmeans`, `kmeansDS`, ...).
   repository's Anthropic service account); the implementer runs in a
   private runner repository; the roxygen and test bots are not set up
   yet (decided 2026-12-14: later).
-- **Releases** are dry runs (`release-publish.yml`: `dry-run: true`) until
-  the first real one, 2.0.0.
+- **Releases** are real since 2.0.0 (`release-publish.yml`: `dry-run: false`):
+  a `dev` -> `main` pull request tags and publishes the next version. The
+  CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
+  maintained** (maintainer, 2026-12-15): no fixes or releases for them.
+- **The server package for the tests** (`Suggests: dsCluster`) comes from
+  `Remotes: nfdi4health/dsClusterAnalysis`: the default branch `main` of the
+  server's repository, which only holds releases (until 2.0.0 it was
+  `@dev`, because what the client needed existed only there; maintainer,
+  2026-12-15: the reference to `dev` goes with 2.0.0). So a change that
+  needs a new server function can only pass the checks here once the
+  server package is released. The line names the repository: change it to
+  `nfdi4health/dsCluster` once the repository is renamed, and drop it once
+  the server package is on CRAN.
 
 ## To do
 
@@ -44,9 +55,9 @@ Cross items out when done instead of deleting them.
 - ~~`DESCRIPTION`: `Authors@R`~~ (the maintainer as `aut`, `cre`).
 - ~~`DESCRIPTION`: the `Remotes` pins removed~~; `Matrix` (unused) and
   `VignetteBuilder` (no vignette in the repository) too. The server
-  package comes from `nfdi4health/dsClusterAnalysis@dev` (`Remotes`),
-  because its `main` still has the pins that don't install: **switch to
-  the release once 2.0.0 is out** (see 2.).
+  package came from `nfdi4health/dsClusterAnalysis@dev` (`Remotes`),
+  because its `main` still had the pins that don't install; since 2.0.0
+  it comes from the release (see "How to work here").
 - ~~`R/ds.varSelLcm.R`: `eval(parse())`~~ replaced by
   `initialRun[[name]]`; its documentation written; `ds.dim()` now gets
   the `datasources`; a clear error when clusters can't be matched.
@@ -78,13 +89,16 @@ Cross items out when done instead of deleting them.
 - **Tag first:** the existing tags carry a `v` (`v1.0.0`), the shared
   release setup uses tags without it. Without a tag `1.0.1` on `main`,
   semantic-release would start counting from scratch.
-- The breaking pull request: rename the package to `dsClusterClient`
-  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), with the function
-  names kept, and set `dry-run: false` in
-  `release-publish.yml`. Ask the maintainer before it (breaking).
-- The server package is released before the client package; then
-  `Remotes` in `DESCRIPTION` goes from `nfdi4health/dsClusterAnalysis@dev`
-  to the released package (`nfdi4health/dsCluster`).
+- ~~The breaking pull request~~ (2026-12-15; the rename was the maintainer's decision): the
+  package renamed to `dsClusterClient` (`DESCRIPTION`, `.Rproj`, README, tests;
+  the function names kept), the server package in the tests under its new
+  name `dsCluster`, `Remotes` without `@dev`, and `dry-run: false` in
+  `release-publish.yml`. Its commit carries the `BREAKING CHANGE:` footer,
+  which lists what changed for users since 1.0.1.
+- **The server package is released before the client package:** this
+  package's checks need `dsCluster` on the `main` branch of the server's
+  repository, so they fail until the server's 2.0.0 is out, and pass on a
+  re-run afterwards.
 - Afterwards the repository is renamed to `dsClusterClient` (maintainer), and
   the README (badges, install lines) and the `server:` / owner references
   follow. The entry in the DataSHIELD package catalogue is the
@@ -106,7 +120,7 @@ submission:
 
 Before a real submission:
 
-- **The server package comes first:** the tests need `dsClusterAnalysis`
+- **The server package comes first:** the tests need `dsCluster`
   (`Suggests`, installed from GitHub through `Remotes`). CRAN only knows
   packages on CRAN or Bioconductor, so the server package must be there
   before this one, and the `Remotes` line goes then.

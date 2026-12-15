@@ -1,4 +1,4 @@
-# dsClusterAnalysisClient
+# dsClusterClient
 
 Client-side package for cluster analysis in DataSHIELD.
 
@@ -7,10 +7,12 @@ Client-side package for cluster analysis in DataSHIELD.
 [![codecov](https://codecov.io/gh/nfdi4health/dsClusterAnalysisClient/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsClusterAnalysisClient)
 <!-- badges: end -->
 
+> **Renamed with release 2.0.0:** the package was called `dsClusterAnalysisClient` until then (its server-side package `dsClusterAnalysis`, now `dsCluster`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repositories keep their former names until they are renamed, so the links and the install line below still use them.
+
 ## About DataSHIELD
 
 DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://www.datashield.org. The most comprehensive packages - dsBaseClient and dsBase - can be found at https://github.com/datashield/dsBaseClient and https://github.com/datashield/dsBase, respectively.
-The dsClusterAnalysisClient package together with the dsClusterAnalysis package (https://github.com/nfdi4health/dsClusterAnalysis) provides additional functionality for DataSHIELD.
+The dsClusterClient package together with the dsCluster package (https://github.com/nfdi4health/dsClusterAnalysis) provides additional functionality for DataSHIELD.
 
 ## What the package offers
 
@@ -33,14 +35,14 @@ install.packages("remotes")
 remotes::install_github("nfdi4health/dsClusterAnalysisClient")
 ```
 
-The server-side package [dsClusterAnalysis](https://github.com/nfdi4health/dsClusterAnalysis) has to be installed on every DataSHIELD server (Opal or Armadillo) of the analysis, by its administrator.
+The server-side package [dsCluster](https://github.com/nfdi4health/dsClusterAnalysis) has to be installed on every DataSHIELD server (Opal or Armadillo) of the analysis, by its administrator.
 
 ## Example
 
 After logging in to the servers with `DSI::datashield.login()`, with the data assigned to `D`:
 
 ```r
-library(dsClusterAnalysisClient)
+library(dsClusterClient)
 
 # hierarchical clustering
 ds.dist(df.name = "D", method = "euclidean", newobj = "diss")

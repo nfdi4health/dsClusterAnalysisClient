@@ -1,12 +1,12 @@
 # The tests run the client-side functions against DSLite servers that have the
-# server-side package dsClusterAnalysis, in this R session.
+# server-side package dsCluster, in this R session.
 
 server_available <- requireNamespace("DSLite", quietly = TRUE) &&
   requireNamespace("dsBase", quietly = TRUE) &&
-  requireNamespace("dsClusterAnalysis", quietly = TRUE)
+  requireNamespace("dsCluster", quietly = TRUE)
 
 skip_without_server <- function(){
-  testthat::skip_if_not(server_available, "DSLite, dsBase or dsClusterAnalysis is not installed")
+  testthat::skip_if_not(server_available, "DSLite, dsBase or dsCluster is not installed")
 }
 
 # Two well separated groups with two numeric variables and one factor, for the
@@ -34,7 +34,7 @@ if(server_available){
   #### Defining the server-side data and packages
   # DSLite looks the server up by its name in the global environment
   dslite.server <<- DSLite::newDSLiteServer(tables = list(Num1 = Num1, Num2 = Num2, Mix1 = Mix1, Mix2 = Mix2))
-  dslite.server$config(DSLite::defaultDSConfiguration(include = c("dsBase", "dsClusterAnalysis")))
+  dslite.server$config(DSLite::defaultDSConfiguration(include = c("dsBase", "dsCluster")))
 
   login_dslite <- function(tables, symbol = "D"){
     logindata <- data.frame(server = paste0("Server", seq_along(tables)),
